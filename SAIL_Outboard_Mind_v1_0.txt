@@ -1,0 +1,240 @@
+S.A.I.L.   |   PREPRINT v1.0   |   CC BY-NC-SA 4.0   |   21 DECEMBER 2026
+1 / 8     MATHEMATICS   /   CASE ILLUSTRATION   /   LEAN 4.19
+The Outboard Mind
+
+How many checks does a saved label buy?
+Michael S. Moniz
+Solo Artificial Intelligence Laboratory / SupoSystem
+
+ABSTRACT
+
+A reader has a clue and a label saved before the clue was known. How many records must the reader be prepared to inspect to confirm a match? For clues of size m and k labels, we study the integers from the ceiling of m/k to m.
+
+Every integer in this interval is the optimum on some cover of the same complete uniform hypergraph, allowing disconnected covers. On one fixed archive, balanced rules realize the full interval while the optimum stays fixed.
+
+Lean 4.19.0 verifies the search threshold and both intervals. A retrospective audit uses Python to extract the data. Of 83 words with at least five letters in exactly two of three files, every binary rule leaves at least 12 ambiguous. Using the bodies alone gives a minimum of 8 of 75. We collected no measurements of memory or learning.
+
+FOUR POSSIBLE COSTS WITH FOUR LABELS
+
+0 1 2 3   /   1 check
+
+0 0 1 1   /   2 checks
+
+0 0 0 1   /   3 checks
+
+0 0 0 0   /   4 checks
+
+Figure 1. Each row of four numbers is a choice of offsets for four positions. Count how many times the most frequent number appears. That count is the optimal inspection budget. Each example has 52 records and 2,860 clues. Page 3 proves why these patterns work.
+
+The first question is how well an archive can be organized. The second is what a reader can do with the rule they are given.
+
+
+2 / 8     01   /   MODEL
+What counts as a check?
+
+A task card holds a short label for a record. Tomorrow the reader returns with a partial clue and the card. The label is useful only if it can be recovered separately from the record. A label inside a lost file cannot guide the search for it.
+
+WHAT IS FIXED IN ADVANCE
+
+Fix a finite archive and a finite nonempty collection of admissible clues. A clue q has a known, nonempty candidate set C(q). The target v belongs to that set. Choose a single rule f assigning each record one of k labels before learning which clue will arrive. The reader receives q and the correct f(v). Candidate labels are visible in the index at no inspection cost.
+
+One inspection tests one record. It reveals only yes or no. A yes is required, even for the last candidate. We allow deterministic adaptation and count inspections alone. The model excludes the cost of building the index, remembering the clue and interpreting the rule.
+
+PROPOSITION 1   /   EXACT CONFIRMED SEARCH COST
+
+For a prescribed rule, W(f) is the size of the largest group sharing a clue and a label. The optimum X*(k) is the smallest W(f) attainable on this archive.
+
+X*(k) = min over f, max over q and j, of |{v in C(q) with f(v) = j}|.
+
+Proof. Fix a possible clue and label. Until the first yes, the only response is no. Follow that sequence of tests. Every untested member of the group could still be the target. A guaranteed strategy must therefore include every member. Testing them one by one achieves the bound. Maximize over groups and then minimize over the single rule chosen for all clues.
+
+WHAT CHANGES THE ANSWER
+
+If the last candidate can be inferred, each nonempty group costs one less. The worst-case budget also drops by one. If the correct target label is unavailable, the largest candidate set determines the confirmation cost. An unreliable label can lead to failure unless the reader also considers the excluded records.
+
+Finding and checking both fit a one-inspection budget precisely when one labeling separates every pair of records that can share a clue.
+
+
+3 / 8     02   /   VARYING THE ARCHIVE
+Every intermediate optimum occurs
+
+Fix integers k, m ≥ 2 and set d = k(m − 1) + 1. Make k copies of each of d bases, numbered from 0. Write a record as (b, u), where b is the base and u the copy index. Each clue contains m records. Counting forces some label to occur at least ⌈m/k⌉ times. Testing all m always suffices.
+
+THEOREM 2   /   COSTS ACROSS COVERS
+
+Over k-fold covers of the complete m-uniform hypergraph on d bases, allowing disconnected covers, the possible values of X*(k) are exactly
+
+{ r ∈ ℕ  |  ⌈m/k⌉ ≤ r ≤ m }
+
+In a k-fold cover, each m-subset has k clues above it. Each clue takes one copy of every base in that subset. Across the k clues each copy occurs exactly once [11].
+
+Construction. Give positions 0 through m − 1 fixed offsets sᵢ modulo k. For every m-element subset of bases, sort it from largest to smallest. For each shift t from 0 to k − 1, take copy (sᵢ + t) mod k at position i. Those m records form one clue.
+
+Projection recovers the subset. Subtract the first offset from the copy index of the largest base modulo k to recover t. Thus clues are distinct as sets. Each position visits every copy once as t varies, proving the covering condition.
+
+PROOF   /   COUNT THE MOST FREQUENT OFFSET
+
+Let R be the largest number of occurrences of a single offset modulo k. Label records by copy index. Adding the same shift to every position preserves multiplicities, so every clue has largest group R. This proves the upper bound.
+
+For the lower bound take any labeling. Fix the copy index equal to a most frequent offset. Among the d records with that index, at least m carry a common label, since k groups of size at most m − 1 could hold only d − 1 records. Take their m bases and shift zero. At least R positions have the chosen index and hence that common label. Thus X*(k) = R.
+
+To realize r, divide positions into consecutive blocks of size r, with the last possibly shorter. Assign distinct offsets to the blocks. Since m ≤ kr, at most k offsets are needed. The largest block has size r. This proves the entire interval.
+
+Disconnected covers matter. For k = m = 2, two disjoint triangles need two checks. The only connected double cover of a triangle is a six-cycle, which alternates two labels and needs one.
+
+
+4 / 8     03   /   VARYING THE RULE
+Same records, same clues
+
+Keep the staggered archive with offset i mod k at position i. The following result works for every d ≥ m. The best possible rule always costs ⌈m/k⌉. We now measure the cost W of the particular rule supplied to the reader.
+
+THEOREM 3   /   COSTS ACROSS BALANCED RULES
+
+Require every rule to use each of the k labels exactly once among the k copies of every base. Even with that restriction, W takes every integer value from ⌈m/k⌉ to m.
+
+Proof. For n from 0 through d, use the following label on record (b, u).
+
+fₙ(b, u)  =  (b + u) mod k   if b < n,     and   u   otherwise.
+
+Each rule permutes the labels within every base. At n = 0, labeling by copy index achieves the counting lower bound. At n = d, take bases 0 through m − 1. At position i the base is m − 1 − i and the copy is (t + i) mod k. Their sum is constant modulo k, so all m records in that clue share a label.
+
+One step changes labels only at base n. A clue contains at most one record from that base. Every group size changes by at most one, so the same holds for the maximum W. An integer path from the lower endpoint to the upper endpoint with steps of at most one must visit every intervening integer. No monotonicity is needed.
+
+A FOUR-LABEL EXAMPLE
+
+Take k = m = 4 and d = 13. All 2,860 clues stay fixed. Each label occurs on 13 records. The table counts clues by the largest same-label group they contain.
+
+Bases using the sum | Group of 1 | Group of 2 | Group of 3 | Group of 4 | W
+0 | 2,860 | 0 | 0 | 0 | 1
+2 | 1,980 | 880 | 0 | 0 | 2
+3 | 1,320 | 1,320 | 220 | 0 | 3
+4 | 840 | 1,620 | 360 | 40 | 4
+13 | 144 | 1,740 | 816 | 160 | 4
+
+Each row uses a separate code chosen before saving the label. A new rule cannot generally recover information missing from an old card. The counts describe clues.
+
+
+5 / 8     04   /   CASE ILLUSTRATION
+What the three files can tell us
+
+“I brought this over because I will lose it in time”
+Michael S. Moniz   /   Private transcript A [3], editorial preface, line 8
+
+Moniz describes returning to records to think [1]. His October account with ChatGPT [2] reports that the assistant found a likely title, The Slow Blood, in two conversation searches. The second refined the clue from the first. The manuscript itself was never checked in that search.
+
+Moniz later wrote that tools “can be handed down soup to nuts” and added “we already have the answer , me” [4, lines 1–2]. Neither remark measures unaided performance. Our three related texts include substantial AI writing [3]. A is the transcript, B the first research note and C the tool note.
+
+COUNTING POSSIBLE CLUES
+
+We counted each distinct run of letters a through z after lowercasing, once per file, using a five-letter minimum. AB means a word occurs in A and B only. ABC means it occurs in all three. A word is ambiguous if some compatible target label leaves at least two candidates.
+
+Text selection | AB | AC | BC | ABC | Pair ties¹ | All tied²
+Complete extracts | 58 | 12 | 13 | 22 | 12 / 83 | 34 / 105
+Only A trimmed | 56 | 8 | 18 | 17 | 8 / 82 | 25 / 99
+All bodies only | 58 | 8 | 9 | 6 | 8 / 75 | 14 / 81
+
+¹ Minimum ambiguous two-file words under one binary rule. ² Same minimum over all words occurring in at least two files. The three text selections and length cutoffs were retrospective.
+
+Two files must share a binary label. Pairing the two with the fewest shared terms attains the minimum. Every ABC word also has a tied pair. Isolating B resolves 71 two-file words against 70 for isolating A. In the bodies the result is 67 against 66. Including line 78 of C adds “fresh” to BC.
+
+Deleting any 11 original pair words leaves all three pair types. Trimming headings moves “capable” from ABC to AC via B and removes “equality” from AC via C. At seven letters the body-only minimum falls to two. At nine it is zero. These counts cannot establish a benefit for human recall.
+
+
+6 / 8     05   /   PROPOSED PILOT   /   NO PARTICIPANT DATA
+Which benefit would we measure?
+
+The October account concerns a person finding a lost thread. Theorems 2 and 3 concern guaranteed inspections with a supplied clue. The following exploratory design separates rule use, delayed recall and learning. All numbers are proposals for a future protocol.
+
+PRIMARY COMPARISON   /   USING A SAVED LABEL
+
+One informed participant, Moniz, would complete 24 matched pairs of previously unseen tasks. He is the author and co-designer. He cannot be blinded to the presence of a label. An offline script would assign task versions, retain the key and score automatically.
+
+Each pair uses different records matched on clue size, potential labeled group size, text length and distractor structure. Randomly give one task the clue alone and its partner the clue with the saved binary label. Use disjoint sets across tasks, uniform initial exposure and computer-generated cards. Balance which condition comes first across pairs. Require a positive check.
+
+Use 12 separate practice tasks to set a single deadline at the pooled 75th percentile of correct completion times, rounded up to a second. If either practice condition yields fewer than four correct completions, stop and redesign before testing. Record the deadline, protocol, random seed commitment, task set and sealed answer-key hashes before the test.
+
+The primary outcome is the paired difference in timely confirmation rates. Compare it to the randomization distribution that preserves the balanced order allocation. Stop after 48 assigned tasks. Count errors, abstentions and timeouts as failures. Log technical failures separately and report both a failure-inclusive and complete-pair analysis. Record time, inspections, setup effort and rule errors. This small pilot cannot establish population effects.
+
+SEPARATE FOLLOW-UPS
+
+Recall. After 24 hours or seven days, have Moniz produce a clue for fresh material before revealing any label. Assign delays in advance and use each target only once. Keep natural reading separate from single-record tests.
+
+Learning. Compare fresh unaided tasks before and after practice with a delayed retest and matched practice without the aid. A separate design comparison would give human and AI rule designers equal data, time and label budgets. A live assistant arm would be descriptive only.
+
+No task list, key or participant protocol has been frozen. A later study would need its own review. The abstract construction makes no prediction about a reader’s intelligence.
+
+
+7 / 8     06   /   JOINT REVIEW RECORD
+What was reviewed and what changed
+
+Claude and Neon provided AI reviews. The two All Covers reviews are closed. This preprint includes the proof extension. It has not undergone human peer review.
+
+HOW THE TWO QUESTIONS SEPARATED
+
+Neon distinguished changing the archive from changing the rule. Claude asked whether every intermediate cost could occur. These questions led to Theorems 3 and 2, respectively. Claude checked both arguments and compared exact optima with residue counts on 42 vectors across seven parameter pairs.
+
+Claude found that the body of C omitted line 78, the end of a sentence. We restored it, recomputed page 5 and checked ten length cutoffs. Claude reproduced the corrected counts. Neon checked the original deletion witnesses in the separate supplement.
+
+ALL COVERS   /   19 DECEMBER 2026
+
+The initial formal proof constructed examples using rank offsets. The new module proves the bounds for arbitrary covers and verifies that the offset examples satisfy the cover definition. Claude checked the correspondence with pages 1–4. We reproduced 83 checks on Windows.
+
+A second review reproduced the definition tests. An example that uses one copy twice and omits another passes a weakened definition. The actual definition rejects it. All 32 checks matched. The weakened definition stays outside the main build.
+
+VERIFICATION SCOPE
+
+Lean 4.19.0 verifies the confirmed-search threshold, the complete interval of optimal costs over all covers in Theorem 2, and the balanced prescribed costs and fixed optimum in Theorem 3. The case illustration uses Python to extract its data. Its Lean results check the count argument conditional on the supplied inputs.
+
+OutboardSpectrum.lean and AllCovers.lean produce 30 declaration reports. Binomial counts, inference without confirmation and unreliable labels remain outside the formal proof.
+
+Michael S. Moniz supplied the question, case and direction. ChatGPT developed the model, proofs, code and manuscript. Claude contributed search routines and the intermediate-cost question. Private records document the reviews and source extracts.
+
+
+8 / 8     07   /   LITERATURE AND SOURCES
+Where the results fit
+
+External memory and cue overload motivate the case [5–7]. The one-check condition is the coloring criterion for zero-error side information [8]. Larger budgets impose bounds on the multiplicity of a color in each hyperedge [9, 10]. The construction uses permutations of copies at incidences [11].
+
+For m = 2 the trivial cover of the complete graph on k + 1 vertices costs two. Chen et al. [12, Theorem 1.3] imply a cyclic cover colorable with at most k colors, attaining one. Their proof changes one edge voltage at a time and bounds the change in chromatic number by one. Theorem 3 uses this interpolation idea for a different quantity, the maximum group size under a varying rule on a fixed archive.
+
+The priority of the higher-arity and fixed-rule formulations is unresolved. No novelty claim or conclusion about P versus NP is made.
+
+CASE MATERIALS
+
+[1] Moniz, M. S. (17 Dec 2026). The Outboard Mind. Personal statement (web page). suposystem.ai/the-outboard-mind/
+https://suposystem.ai/the-outboard-mind/
+
+[2] Moniz, M. S., with ChatGPT (23 Oct 2026). MICHAEL-1, October 2026 Operating Update, v0.1. suposystem.ai/michael-1-october-2026-operating-update/
+https://suposystem.ai/michael-1-october-2026-operating-update/
+
+[3] Moniz, M. S., with ChatGPT (18 Dec 2026). Private records A, B and C. A   SAIL_Certain_and_Hopeful_Transcript.txt     /     B   SAIL_Certain_and_Hopeful.pdf
+
+C   SAIL_The_Tool_You_Can_Keep.pdf. Source extracts and hashes held privately.
+
+[4] Moniz, M. S. (18 Dec 2026). Follow-up conversation with ChatGPT. Private case notes, lines 1–2. Both excerpts are excluded from the three-file audit.
+
+SELECTED LITERATURE
+
+[5] Clark, A. & Chalmers, D. (1998). The extended mind. Analysis 58, 7–19. doi.org/10.1093/analys/58.1.7
+https://doi.org/10.1093/analys/58.1.7
+
+[6] Risko, E. F. & Gilbert, S. J. (2016). Cognitive offloading. Trends in Cognitive Sciences 20, 676–688. doi.org/10.1016/j.tics.2016.07.002
+https://doi.org/10.1016/j.tics.2016.07.002
+
+[7] Watkins, O. C. & Watkins, M. J. (1975). Buildup of proactive inhibition as a cue-overload effect. J. Exp. Psychol. Hum. Learn. Mem. 1, 442–452.   doi.org/10.1037/0278-7393.1.4.442
+https://doi.org/10.1037/0278-7393.1.4.442
+
+[8] Witsenhausen, H. S. (1976). The zero-error side information problem and chromatic numbers. IEEE Trans. Inf. Theory 22, 592–593.   doi.org/10.1109/TIT.1976.1055607
+https://doi.org/10.1109/TIT.1976.1055607
+
+[9] Ahuja, N. & Srivastav, A. (2002). On constrained hypergraph coloring and scheduling. APPROX 2002, LNCS 2462, 14–25.   doi.org/10.1007/3-540-45753-4_4
+https://doi.org/10.1007/3-540-45753-4_4
+
+[10] Bujtás, C. & Tuza, Z. (2007). Color-bounded hypergraphs, III. Model comparison. Applicable Analysis and Discrete Mathematics 1, 36–55.   Journal PDF
+https://pefmath.etf.bg.ac.rs/accepted/AADM-Vol1-No1-36-55.pdf
+
+[11] Li, D. & Hou, Y. (2018). Hypergraph coverings and their zeta functions. Electronic Journal of Combinatorics 25(4), P4.59.   doi.org/10.37236/7764
+https://doi.org/10.37236/7764
+
+[12] Chen, G., van der Holst, H., Luo, R. & Ma, Y. (2026). On the Spectra of Chromatic Number and Chromatic Index of Cyclic Covers. arXiv:2608.02934, Theorem 1.3
+https://arxiv.org/abs/2608.02934
