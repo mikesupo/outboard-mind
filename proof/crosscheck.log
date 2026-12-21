@@ -1,0 +1,8 @@
+PASS. Input rows 98, 106, 118. Both mirror maps. All 98 one-exception witnesses.
+Balanced labelings per instance 279936
+118 minimum 3 minimizers 210
+98 minimum 7 minimizers 5796
+106 minimum 7 minimizers 5796
+core 98 minimum 6 minimizers 4536
+core 106 minimum 6 minimizers 4536
+PASS. Row 118 witness hits only pattern 2 at column 3, on all sheets.

@@ -1,0 +1,6 @@
+PASS. 223 rows x 46656 normalized rules. All 223 minima, multiplicities and witnesses agree with balanced.csv.
+PASS. All 39 claims and witnesses match. Member rows share the same minimum and multiplicity.
+Budget         3   4   5   6   7
+Rows         117  36  30  36   4
+Types         20   6   5   6   2
+PASS. Row 118 has 210 labeled optima. Printed witness hits exactly 30, 31, 32 (zero-based).

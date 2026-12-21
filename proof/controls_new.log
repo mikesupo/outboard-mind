@@ -1,0 +1,50 @@
+PASS. Platform may differ. Wrong commit rejected. Missing, extra and changed reports and a changed digest rejected.
+PASS canonical seven digits
+REJECTED witness alias six
+REJECTED short witness
+REJECTED long witness
+REJECTED wrong denominator
+PASS all 21 sets
+REJECTED omitted pattern admitted
+REJECTED fifth pattern admitted
+REJECTED mixed columns
+PASS printed three
+REJECTED wrong multiplicity pattern 1
+REJECTED wrong multiplicity printed set
+PASS all row-to-type flags agree
+REJECTED bad classification link
+PASS balanced count agrees
+REJECTED four as lower bound on row 118
+REJECTED cost too low for row 98
+REJECTED cost too high for row 106
+REJECTED incorrect row histogram
+REJECTED incorrect type histogram
+REJECTED incorrect optimum count
+REJECTED wrong sheet for printed example
+REJECTED wrong upper witness
+REJECTED out-of-range alias
+PASS original code
+PASS valid alternate cover
+PASS identity link
+REJECTED wrong inverse
+REJECTED wrong target
+REJECTED missing image
+PASS mirror forward
+PASS mirror backward
+REJECTED two different representatives collide
+PASS mirror invariant
+REJECTED empty archive incorrectly forced
+REJECTED single clue incorrectly forced
+REJECTED empty schedule rejects
+REJECTED empty masks falsely clash
+PASS subset mask clash
+REJECTED wrong seed for row one
+REJECTED wrong core size
+REJECTED mistaken representative split
+REJECTED exception misclassified
+PASS positive
+REJECTED one entry removed
+REJECTED one repeated entry added
+REJECTED constant sheet choices
+REJECTED missing a column pair
+REJECTED same column treated as adjacent

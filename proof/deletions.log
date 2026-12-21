@@ -1,0 +1,3 @@
+PASS. 223 source rows and 3345 seed positions in order.
+PASS. 23401 translated assignments each isolate exactly the intended clue.
+14 deletions are outside the two cores. The core theorems handle those cases.

@@ -1,0 +1,9 @@
+PASS positive
+REJECTED wrong core size
+REJECTED drop the wrong seven
+REJECTED claim that two deletions suffice for the printed balanced witness
+REJECTED the core witness saves another deletion
+REJECTED the row 98 witness saves another deletion
+REJECTED omit the sheet renaming
+REJECTED remove a core clue and retain all individual isolation targets
+Controls passed.

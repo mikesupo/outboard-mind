@@ -1,0 +1,197 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+OutboardSpectrum.lean 95d9d5239792371fff2cc11cdc3d8222221cbe7f691a8f8d0c3fbb7f1ca39748
+'Outboard.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.occurrence' depends on axioms: [propext, Quot.sound]
+'Outboard.distinct' depends on axioms: [propext, Quot.sound]
+'Outboard.threeRecords' does not depend on any axioms
+'Outboard.handoff_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.oneCheck_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.bucket_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.layerNodup' depends on axioms: [propext, Quot.sound]
+'Outboard.caseAudit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.flat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.staggered_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.exact_handoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.adaptive_iff' depends on axioms: [propext, Quot.sound]
+'Outboard.distinct_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.fixed_archive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.survives_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.profile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.block_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.fixed_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllCovers.lean d973f9b938cfe5a35c466e7daacffefc70875d75a30adda2a562ce0e0de8cf68
+'Outboard.adaptive_cover_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.fixed_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.prescribed_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.optimum_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.offsets_are_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.uniform_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.ceiling_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.all_cover_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outboard.fixed_spectrum_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sheet33.lean 94f3d72b47d2fed3960304528cba4f84790baa9ec1f7d51c211990e7b824d11f
+'Sheet33.afterDeletion' depends on axioms: [propext]
+'Sheet33.lowerTwo' depends on axioms: [propext]
+'Sheet33.forced' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Sheet33.edgeCritical' depends on axioms: [propext]
+Retrieval.lean 18f78f96164bc84abfbb85bf7d32ea0506be6261ad8298ac2023b4cf1f7f39b6
+'ECM.search_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECM.cost3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Archives.lean d6735f3e6ad796f09e32321ba7097fb335278f2d18494f2f89afcc8cddbe493c
+'ECM.full_cost' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.deletion_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoreSearch.lean 4a55bce8b86fd0d76dc7936a1c86b6839369e3cc496af48f01a3b9acafaac1ed
+'ECM.sound' depends on axioms: [propext, Quot.sound]
+'ECM.core_cost' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+UniqueCore.lean e5e69c1a36d3a0c43efff2639e180ced7b80f4858b953ed5ad97c08a70cb1f01
+'ECM.core_size' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.core_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.unique_core' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Structure.lean cd34ceafa25116fc00470e91b8c86cf8d570ad0d2c921edf9f4361960f12bbe0
+'ECM.structure118' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.structure98' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.connected' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.cost_two_after' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Normalized.lean 0fe7ed50385eaa6994015ce92a9948094d78e985d3ba47168919edf786c7b9cd
+'ECM.exhaustive' depends on axioms: [propext, Quot.sound]
+'ECM.bound118' depends on axioms: [propext, Lean.ofReduceBool]
+'ECM.bound98' depends on axioms: [propext, Lean.ofReduceBool]
+'ECM.boundCore' depends on axioms: [propext, Lean.ofReduceBool]
+Budgets.lean 4a65ab26a050acba75fcd0a30c711f02fb550e1f72fbc228203652f2fea94c05
+'ECM.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECM.balanced118' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.balanced98' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.balancedCore' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Mirror.lean 5db3a5f3c8b2ee97ab0e48a2aaaeeba14a815e7619e62015e401f7d786a81159
+'ECM.correspondence' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.core106_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.balanced106' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.balancedCore106' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+InputOrder.lean a438d262a0da51e1e4ef84c4efed58c7aa1d057babe11fa1f786959dd6377ae4
+'ECM.succeeds_perm' depends on axioms: [propext, Quot.sound]
+'ECM.perm106' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECM.permCore106' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECM.core106_input_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.balanced106_input' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.balancedCore106_input' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Listed.lean f50d332aa15d7a54f50535694361a4b2de7629f8f4c778651835dec8139e67fc
+'ECM.code_bound' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.named_rows' depends on axioms: [propext, Quot.sound]
+'ECM.shape' depends on axioms: [propext, Quot.sound]
+'ECM.checked_rows' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.all_shapes' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Intrinsic.lean c8bb943cb711a36c275e887db54102b2c9fba3870a7024fe62c841453b87c738
+'ECM.one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECM.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECM.intrinsic' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Transport.lean f97c5ba9d30029443b117b3bfd84278bd65bbf83b04bae30e9c915ab8ae4de81
+'ECM.solid_count_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECM.budget_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECM.listed_budget_iso' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+NamedMirror.lean 99b09c7412058870be3e7ab7c6a6f82f07590106e109e3806104fe5f942a0162
+'ECM.has_rev' depends on axioms: [propext]
+'ECM.forward98' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.backward106' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.mirror_budgets' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.via_transport106' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Links.lean 661b24912bab32a9668c7877bebbb639ff016483c1b1dbf18057b9c8aea25dfc
+'ECM.link_count' does not depend on any axioms
+Reduction.lean 199ed88cf449777838f671e1f6a4e2543324a6d0d68cd18a308d36b1407c0a4e
+'ECM.moves_sound' depends on axioms: [propext, Quot.sound]
+'ECM.inverse_sound' does not depend on any axioms
+'ECM.link_sound' depends on axioms: [propext, Quot.sound]
+'ECM.checked_links' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.representatives' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.reduce_budgets' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Separate.lean 27e47e57b2084d7e61d22bb5b8b5ec3d2eb2d08ca76caf63610d390094f33d95
+'ECM.fast_correct' depends on axioms: [propext, Quot.sound]
+'ECM.signature_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECM.fingerprints_differ' depends on axioms: [propext, Lean.ofReduceBool]
+'ECM.separate_reps' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.exactly_39' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+ForceTable.lean d44d93c82532a6ad75ac3392eaa1ebc52b106ed92dad0ff9cf6a2a1b736510be
+'ECM.table_forced' depends on axioms: [propext, Lean.ofReduceBool]
+ForceSound.lean 2ec49d91aa0190929c0f12ab8d625b91ed5f98488632b871ddbfcd37d7a264fa
+'ECM.blocked_sound' depends on axioms: [propext, Quot.sound]
+'ECM.locked_sound' depends on axioms: [propext, Quot.sound]
+'ECM.listed_forced' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.all_cost_three' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Repairs.lean 9c15343f7579b25569b1ddabaf6154a936f0d30479ae2ea73dafedaa029ac5e5
+'ECM.all_repairs' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Critical.lean 9a413feb91471dfcb082a99714b9734bdd44d5484b06f3b9f3ed35afbb44ebf6
+'ECM.deletion_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECM.needed_sub' depends on axioms: [propext, Quot.sound]
+'ECM.repair_exists' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.subfamily_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.unique_minimal' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.deletion_cost_exact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Split.lean 19b58ae3b46a3d86eb91859d76c7131e9ba8531bcbd1c59dc0aa705e70737e27
+'ECM.essential_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.required_count' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.critical_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.tally' does not depend on any axioms
+'ECM.split_38_1' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+MinTests.lean 808e7800d5c260ca77866aaaaaca5617fb2c40dff42a2869c676d93075c1a58b
+'ECM.checked_minima' depends on axioms: [propext, Lean.ofReduceBool]
+MinSound.lean 0c689036b9b8e5d8af7bea7e148c8235ef802c460f3e64fdef12260bf6d23cc4
+'ECM.lookup_ok' depends on axioms: [propext, Quot.sound]
+'ECM.load_ok' depends on axioms: [propext, Quot.sound]
+'ECM.guard_sound' depends on axioms: [propext, Quot.sound]
+'ECM.passes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+WinnerTest.lean 7ca73eaca3e855b6b1a9262c4ed5dfa888f2bcb06dc2fc1ee0427aeb933d9eb4
+'ECM.verify_winners' depends on axioms: [propext, Lean.ofReduceBool]
+Winners.lean f350054181d455afa4f6fc898ba5ddda14b70b190024071a8f1c8290a89b6fa8
+'ECM.mem_candidates' depends on axioms: [propext, Quot.sound]
+'ECM.all_labeled' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.winner_iff' depends on axioms: [propext, Quot.sound]
+'ECM.printed_hits' depends on axioms: [propext]
+'ECM.labeled_optima' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Distribution.lean 9cf7f3d11967e8c715d111f450e9d1032d9076687016fbab5c05438c8e74aad5
+'ECM.one_vs_balanced' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.same_flags' does not depend on any axioms
+'ECM.critical_matches' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.rep_threshold' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.row_threshold' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.balanced_tally' does not depend on any axioms
+'ECM.distribution' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+FixedDeletion.lean 9e24ba2ac9db08135ce659888c9fd8060b137ec4b28ee07698dae16f709d220a
+'ECM.mask_ext' depends on axioms: [propext]
+'ECM.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECM.optimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECM.mem_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECM.mask_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECM.masks_count' depends on axioms: [propext]
+'ECM.total_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Patterns.lean 006eb83c0725ad3774ab6610d52e957c0ef038f053d717498c4ade0498def7ac
+'ECM.good_shape' depends on axioms: [propext, Quot.sound]
+'ECM.list_facts' depends on axioms: [propext]
+'ECM.checked_sets' depends on axioms: [propext, Lean.ofReduceBool]
+'ECM.hits_good' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.rules_per_bundle' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.sets_exact' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+OptimalSets.lean a7ff62159841d0aaf9d6d7b4900d58e84a9937f6699573a6276621a52da4c623
+'ECM.readback' depends on axioms: [propext]
+'ECM.fixed_winners' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.successful_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.bundle_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.fixed_rules' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.twenty_one' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+FourTable.lean 5555106715978fa984be9cda9541cb8995182f5dfd1f04c719f88d39017834de
+'ECM.four_table' depends on axioms: [propext, Lean.ofReduceBool]
+FourSound.lean 53a6c96e2a3c39598cd13e3608b48b2f9e588ef4129a7ab733084cdb56b49acd
+'ECM.sum210' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.included' depends on axioms: [propext, Quot.sound]
+'ECM.four_valid' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.extended_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.four_rule_iff' depends on axioms: [propext, Quot.sound]
+'ECM.six_each' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'ECM.new_exact' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+FourCases.lean b12132a3955c18a45a180b3612c6d00c8f3860f7ae78bb1023376759fd5015fd
+'ECM.four_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.no_triple' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.new_rules' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.indispensable' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ECM.four_classification' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+PASS. Both main imports and the supplement compiled without warnings.

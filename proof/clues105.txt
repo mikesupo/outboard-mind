@@ -1,0 +1,117 @@
+S.A.I.L.   |   PRIVATE v0.6   |   18 DECEMBER 2026
+1 / 4     THE OUTBOARD MIND   /   CONNECTED COVERS
+Every clue matters
+
+Michael S. Moniz     /     Solo Artificial Intelligence Laboratory
+
+An archive has 21 records. Each of 105 clues points to three of them. Save one of three labels on each record before learning the clue. Even with the best labeling, at least one clue will have three matching labels. Remove any single clue and a new labeling brings the worst case down to two checks.
+
+X*(H) = 3           X*(H − {e}) = 2   for every clue e
+
+HOW TO BUILD THE ARCHIVE
+
+Make three copies of each of seven bases. The record (i, j) sits in column i and sheet j. Add column indices modulo seven and sheet indices modulo three. For each row below, use every starting column i and every sheet j. Each row generates 21 clues.
+
+Pattern | First record | Second record | Third record
+1 | (i, j) | (i + 2, j) | (i + 1, j + 1)
+2 | (i, j) | (i + 1, j) | (i + 3, j + 1)
+3 | (i, j) | (i + 1, j) | (i + 4, j + 1)
+4 | (i, j) | (i + 1, j) | (i + 5, j + 1)
+5 | (i, j) | (i + 2, j) | (i + 4, j)
+
+The five cyclic gap patterns are (1,1,5), (1,2,4), (1,3,3), (1,4,2) and (2,2,3). They differ up to rotation. Each has seven translates, accounting for all 35 triples of bases. For each triple, varying j uses every copy exactly once.
+
+Pattern 1 joins (i, j) to (i + 1, j + 1). Taking that step repeatedly visits all 21 records because seven and three are coprime. This proves connectivity.
+
+A check must confirm the target. Here the reader can choose any labeling after the deletion. If each column must carry three different labels, a single deletion still costs three checks. Page 4 explains why.
+
+Claude supplied the construction in private Review 03, §3.1. ChatGPT developed the sheet calculation, deletion argument and Lean certificate. Claude and Neon reviewed the original example. Human review is pending.
+
+
+2 / 4     PROOF   /   FINITE CALCULATION AND EXPLICIT WITNESSES
+A check for every deletion
+
+Write a sheet as a word of seven labels. Pattern 5 rules out any word with the same label at i, i + 2 and i + 4. Of the 2,187 words, 1,134 survive.
+
+Draw an arrow from x to y if patterns 1 through 4 avoid equal-label triples with x as sheet j and y as the next sheet. Three successful sheets would form a closed three-step walk. Repeated words are allowed.
+
+Legal words | Arrows | Two-step walks | Closed three-step walks
+1,134 | 45,822 | 824,460 | 0
+
+For each arrow x to y we intersect the successors of y with the predecessors of x. Every intersection is empty. Thus every labeling forces a three-check clue.
+
+FIVE EXAMPLES COVER ALL 105 DELETIONS
+
+Each row below assigns labels to all 21 records. Read each word from column 0 to 6. The only clue with three equal labels is the named pattern starting at column 0 on sheet 0.
+
+Omitted pattern | Sheet 0 | Sheet 1 | Sheet 2
+1 | 0100112 | 2001021 | 0201221
+2 | 0001212 | 0110212 | 1001202
+3 | 0010212 | 0012012 | 1001122
+4 | 0010012 | 2211201 | 2021102
+5 | 0001021 | 0102122 | 2101022
+
+Translate the coloring by the desired column and sheet to move the exception. Each of the other 104 clues uses at least two labels. These five colorings allow repeated labels within a column.
+
+A deletion removes at most one pattern-5 clue, leaving at least two sheets intact. In either sheet, every pair of columns at distance two or three shares a clue. Avoiding repeats permits a label on at most two columns, since three columns cannot all be neighbors on a seven-cycle. Three labels cover at most six columns.
+
+Lean’s kernel checks the deletion bounds. Both label tests use the same clue table, so the surviving clue must itself contain the repeated label. The full archive uses a closed-walk calculation verified with native_decide, which trusts the compiler. Page 1 proves coverage and connectivity in prose.
+
+
+3 / 4     THE SUPPLIED LIST   /   UNRESTRICTED LABELING
+One exception in 39 types
+
+Claude supplied 223 rows from a search of covers invariant under rotation of the seven columns. Each row represents a connected archive with 105 clues and cost three. Two rows can represent the same archive after renaming records.
+
+Effect of deleting one clue | Rows | Distinct types
+Every deletion reduces the cost to two | 221 | 38
+Only 98 deletions reduce it to two | 2 | 1
+Total | 223 | 39
+
+WHY 39 IS EXACT FOR THIS LIST
+
+Multiply the column indices by a nonzero residue modulo seven and apply one permutation of the three sheets to all columns. Comparing the resulting clue lists gives 39 groups. Within each group these maps exhibit the required renamings.
+
+To exclude further matches, count the subsets of each size containing no complete clue. Renaming the records preserves those counts. All 39 count vectors differ. Claude independently obtained the same number by testing possible renamings.
+
+SEVEN CLUES THAT CAN GO TOGETHER
+
+Rows 98 and 106 represent the same archive. In row 98 the seven clues below can all be removed at once. Here i ranges over the seven columns.
+
+{ (i, 2), (i + 1, 2), (i + 3, 2) }
+
+The 98 surviving clues still force three checks. An exhaustive test found 27,484 subsets containing no complete surviving clue. No three such subsets partition the 21 records, so every labeling makes a surviving clue monochromatic.
+
+For each of those 98 clues we found a labeling making only that clue monochromatic in the full archive. Thus a subset forces three checks exactly when it contains the entire core. This core is unique within the example.
+
+The calculation concerns the supplied list. It establishes no global minimum of 98. Deleting clues takes the example outside the class of complete covers. The accompanying note gives the certificates and lower bound. Claude reproduced the classification in Review 05. Human review remains pending.
+
+
+4 / 4     CHANGING THE RULE   /   BALANCE WITHIN COLUMNS
+What balance changes
+
+A balanced rule gives the three copies in each column three different labels. That leaves six choices per column and 279,936 rules on seven columns. How many clues must still carry three copies of the same label?
+
+THE MINIMUM COUNTS HOW MANY DELETIONS ARE NEEDED
+
+For a fixed rule, every monochromatic clue must be removed to bring the cost down to at most two. Removing exactly those clues suffices. Minimizing that count over balanced rules gives the smallest number of deletions that can achieve this goal, even when relabeling is allowed.
+
+Minimum clues to remove | Rows | Distinct types
+3 | 117 | 20
+4 | 36 | 6
+5 | 30 | 5
+6 | 36 | 6
+7 | 4 | 2
+Total | 223 | 39
+
+The original example is row 118. Claude found 210 balanced rules attaining its minimum of three. One optimal rule uses the cyclic orders 012, 120 and 201. Read the columns from left to right, with labels in sheet order.
+
+012      012      120      012      012      120      201
+
+Only the three pattern-2 clues starting in column 3 are monochromatic. Removing all three works. No choice of one or two deletions suffices under balance. Without balance any one deletion works.
+
+THE EXCEPTIONAL ARCHIVE
+
+Rows 98 and 106 require seven deletions under balance. Removing the seven dispensable clues on page 3 leaves a core that still requires six further deletions under balance. Which clues go matters as much as how many.
+
+In every listed archive, exactly 21 pairs share no clue. These are the pairs within columns. The clues therefore determine the columns, so every isomorphism preserves balance. Claude reproduced the counts independently. They are outside the Lean certificate.

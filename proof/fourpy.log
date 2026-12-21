@@ -1,0 +1,5 @@
+PASS. Row 118, all 279936 labeled rules. Exactly 210 with three hits and 504 with four.
+PASS. 4780230 four-subsets checked. 2142 extensions and 84 indispensable sets, disjoint, total 2226.
+PASS. Four seeds generate 84 distinct sets by 7 x 3 shifts. Six labeled rules per set.
+PASS. Exactly rows 118, 126 and 133 share those 21 positions. Rows 126 and 133 have six rules on each.
+PASS. Paper patterns 2/3/4 on row 2 and 2/4/5 on row 145.
